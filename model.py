@@ -29,4 +29,7 @@ print("import successful")
 # Below is the actual model.py code
 #-----------------------------------------
 
- 
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from torchvision.models import ResNet50_Weights, resnet50 #importing the resnet50 backbone
