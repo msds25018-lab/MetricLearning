@@ -4,10 +4,10 @@ DATASET_ROOT = "CaltechDataset"
 RUN_DIR = "runs/exp_contrastive"
 
 BATCH_SIZE = 32
-EPOCHS = 25
+EPOCHS = 30
 LR = 1e-3
 EMBEDDING_DIM = 128
-PATIENCE = 5
+PATIENCE = 10
 SEED = 42
 DEVICE = "cuda"
 
