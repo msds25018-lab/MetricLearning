@@ -177,6 +177,7 @@ class LabeledImageDataset(BaseDataset):
 
 class ContrastiveDataset(Dataset):
     # will return 1 for similar classes and 0 for non sim ilar or different images
+    # creates postive and negative pairs
     def __init__(
         self,
         data: Union[str, Sequence[Tuple[str, int]], Sequence[Dict[str, Any]]],
@@ -251,7 +252,7 @@ class ContrastiveDataset(Dataset):
 
 
 class TripletDataset(Dataset):
-    #uses anchor with negative and positive pairs to create a dataset
+    # uses anchor with negative and positive pairs to create a dataset
     def __init__(
         self,
         data: Union[str, Sequence[Tuple[str, int]], Sequence[Dict[str, Any]]],
@@ -306,6 +307,7 @@ class TripletDataset(Dataset):
 
 class BatchBalancer(Sampler):
     # mainly used to ensure no single class dominates in most cases
+    # this leads to a better t-SNE graph too
     def __init__(
         self,
         labels: Sequence[int],
