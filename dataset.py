@@ -37,3 +37,29 @@ def imagenet_transforms(train: bool = True): # since we are using a resnet50 mod
 
 def _is_image_file(name: str) -> bool:
     return name.lower().endswith(IMG_EXTS)  # lowering all the extension characetrs to solve file format issues
+
+
+def _scan_root(root: str) -> Tuple[List[Tuple[str, int]], Dict[str, int]]: 
+    # this function is neccesary to convert the folde rnames into labels, since the labels are the subfolders in the dataset
+    # different checks are implmented to make sure properl labels and images are detected
+    if not os.path.isdir(root):
+        raise FileNotFoundError(f"Dataset root not found: {root}") 
+
+    samples: List[Tuple[str, int]] = []  # samples with integers
+    label_map: Dict[str, int] = {} # labels mapping from folders data
+
+    class_names = [d for d in sorted(os.listdir(root)) if os.path.isdir(os.path.join(root, d))]
+    if not class_names:
+        raise ValueError(f"No class folders found in: {root}")
+
+    for idx, cls_name in enumerate(class_names):
+        cls_path = os.path.join(root, cls_name)
+        label_map[cls_name] = idx # this is the labels
+        for fname in sorted(os.listdir(cls_path)):
+            if _is_image_file(fname):  #function is used to ensure file extensions are read correctly
+                samples.append((os.path.join(cls_path, fname), idx))
+
+    if not samples:
+        raise ValueError(f"No image files found in: {root}")
+
+    return samples, label_map #
