@@ -11,7 +11,7 @@ PATIENCE = 5
 SEED = 42
 DEVICE = "cuda"
 
-# Batch-hard mining works best with a P x K batch; these are the defaults.
+# Batch-hard mining uses p and k, these are used by default
 P_CLASSES = 8
 K_SAMPLES = 4
 
