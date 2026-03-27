@@ -1,4 +1,3 @@
-# utils.py
 import json
 import os
 import random
@@ -9,7 +8,6 @@ import torch
 
 
 def set_seed(seed: int = 42, deterministic: bool = False) -> None: # used to determine seed and help with gpu suage
-    """Seed Python, NumPy, and PyTorch for reproducibility."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
