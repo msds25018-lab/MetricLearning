@@ -15,7 +15,7 @@ def set_seed(seed: int = 42, deterministic: bool = False) -> None: # used to det
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
 
-    if deterministic:
+    if deterministic: # CUDA checks
         torch.backends.cudnn.deterministic = True
         torch.backends.cudnn.benchmark = False
 
@@ -55,12 +55,12 @@ def load_checkpoint( # a hard coded  checkpouit loader with checks to ensure to 
         raise KeyError("Checkpoint missing model_state_dict/model_state")
     model.load_state_dict(model_state)
 
-    if optimizer is not None:
+    if optimizer is not None: # optimizer checks to ensure run
         opt_state = checkpoint.get("optimizer_state_dict") or checkpoint.get("optimizer_state")
         if opt_state is not None:
             optimizer.load_state_dict(opt_state)
 
-    if scheduler is not None:
+    if scheduler is not None: # no shceduler workarounds
         sch_state = checkpoint.get("scheduler_state_dict") or checkpoint.get("scheduler_state")
         if sch_state is not None:
             scheduler.load_state_dict(sch_state)
@@ -89,7 +89,7 @@ class EarlyStopping: # since pytorch doesnt have early stopping built in we use 
 
     def step(self, metric: float) -> bool:
         if self.is_improved(metric):
-            self.best = metric
+            self.best = metric # metric here used will be validation loss, or loss in general
             self.counter = 0
             return False
 
