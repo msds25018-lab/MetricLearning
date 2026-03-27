@@ -67,6 +67,7 @@ class EmbeddingNet(nn.Module):
 class EmbeddingModel(nn.Module):  # a class to make things cleana dn for experimentation like calling the net class
     def __init__(self, embedding_dim: int = 128): #, freeze_backbone: bool = False):
         super().__init__()
+        
         self.net = EmbeddingNet(embedding_dim=embedding_dim) #, freeze_backbone=freeze_backbone)
 
     def forward(self, x):
