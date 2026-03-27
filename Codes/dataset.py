@@ -20,16 +20,23 @@ def imagenet_transforms(train: bool = True): # since we are using a resnet50 mod
     if train:
         return transforms.Compose([
             transforms.Resize(256, interpolation=InterpolationMode.BILINEAR),
+            
             transforms.RandomResizedCrop(224), # crops images to 224x224 pixels
+            
             transforms.RandomHorizontalFlip(), #horizontally flip
+            
             transforms.ToTensor(), # into pytorch tensor
+            
             transforms.Normalize(mean=[0.485, 0.456, 0.406], #normalizing with standard mean and std arguements
                                  std=[0.229, 0.224, 0.225]),
         ])
     return transforms.Compose([
         transforms.Resize(256, interpolation=InterpolationMode.BILINEAR), #applies interpolation on missing pixels
+        
         transforms.CenterCrop(224), 
+        
         transforms.ToTensor(),
+        
         transforms.Normalize(mean=[0.485, 0.456, 0.406],
                              std=[0.229, 0.224, 0.225]),
     ])
