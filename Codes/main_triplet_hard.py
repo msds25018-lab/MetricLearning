@@ -4,10 +4,10 @@ DATASET_ROOT = "CaltechDataset"
 RUN_DIR = "runs/exp_triplet_hard"
 
 BATCH_SIZE = 32
-EPOCHS = 5
+EPOCHS = 25
 LR = 1e-3
 EMBEDDING_DIM = 128
-PATIENCE = 2
+PATIENCE = 5
 SEED = 42
 DEVICE = "cuda"
 

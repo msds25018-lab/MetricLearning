@@ -15,6 +15,7 @@ import random
 import pickle
 import glob
 
+'''
 import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.manifold import TSNE
@@ -24,7 +25,7 @@ from collections import defaultdict
 
 
 print("import successful")
-
+'''
 # The imports above are for testing if the environment has all the requried libraries and packages installed
 
 # Below is the actual model.py code
