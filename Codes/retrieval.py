@@ -15,7 +15,7 @@ from utils import pairwise_distance, save_json
 def recall_at_k(
     embeddings: np.ndarray | torch.Tensor,
     labels: np.ndarray | torch.Tensor,
-    ks: Sequence[int] = (1, 5, 10),
+    ks: Sequence[int] = (1, 5, 10), # recal at k, where k = 1, 5 and 10, iteratively go through k
 ) -> Dict[int, float]:
     
     
