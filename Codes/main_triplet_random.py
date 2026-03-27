@@ -4,7 +4,7 @@ DATASET_ROOT = "CaltechDataset"
 RUN_DIR = "runs/exp_triplet_random"
 
 BATCH_SIZE = 32
-EPOCHS = 25
+EPOCHS = 30
 LR = 1e-3
 EMBEDDING_DIM = 128
 PATIENCE = 10
