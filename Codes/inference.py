@@ -18,7 +18,9 @@ INPUT_FOLDER = "input"
 
 
 def select_model_checkpoint():
+    
     print("\nSelect which model to use:") # used to give input options
+    
     print("1. Contrastive (Exp-1)")
     print("2. Triplet (Exp-2)")
     print("3. Hard Negative (Exp-3)")
@@ -58,6 +60,7 @@ def get_images_from_folder(folder_path: str) -> List[str]:
 
 
 class InferenceImageDataset(Dataset):
+    
     def __init__(self, image_paths: List[str]):
         self.image_paths = image_paths
         self.transform = imagenet_transforms(train=False)

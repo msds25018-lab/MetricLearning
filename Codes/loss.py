@@ -11,29 +11,39 @@ from utils import pairwise_distance
 class ContrastiveLoss(nn.Module):
     
     def __init__(self, margin: float = 1.0, reduction: str = "mean"):
+        
         super().__init__()
+        
         self.margin = float(margin)
         self.reduction = reduction
 
     def forward(self, emb1, emb2, target):
         target = target.float()
+        
         dist = F.pairwise_distance(emb1, emb2, p=2)
+        
         loss = target * dist + (1.0 - target) * F.relu(self.margin - dist).pow(2)
 
         if self.reduction == "sum":
             return loss.sum()
         if self.reduction == "none":
             return loss
-        return loss.mean()
+        
+        return loss.mean() #forward end/ inside forward function
 
 
 class TripletLoss(nn.Module):
+    
     def __init__(self, margin: float = 0.2, reduction: str = "mean"):
+        
         super().__init__()
         self.margin = float(margin)
+        
+        
         self.reduction = reduction
 
     def forward(self, anchor, positive, negative):
+        
         d_pos = F.pairwise_distance(anchor, positive, p=2)
         d_neg = F.pairwise_distance(anchor, negative, p=2)
         loss = F.relu(d_pos - d_neg + self.margin)
@@ -42,7 +52,9 @@ class TripletLoss(nn.Module):
             return loss.sum()
         if self.reduction == "none":
             return loss
-        return loss.mean()
+        
+        
+        return loss.mean() #forwards function end
 
 
 def batch_hard_mining( # batch_hard_mining loss

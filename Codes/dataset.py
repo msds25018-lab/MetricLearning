@@ -73,6 +73,7 @@ def _scan_root(root: str) -> Tuple[List[Tuple[str, int]], Dict[str, int]]:
 
 
 def build_splits(
+    
     dataset_root: str,
     seed: int = 42, # this seed is used for randomizer and image randomization
     split_ratios: Tuple[float, float, float] = (0.7, 0.15, 0.15), # tuple of split percentages/ratios for easier usage
@@ -99,12 +100,15 @@ def build_splits(
 
 # below are creation of split lists
     train_split: List[Tuple[str, int]] = [] 
+    
     val_split: List[Tuple[str, int]] = []
+    
     test_split: List[Tuple[str, int]] = []
 
 # the checks below are to ensure no problems 
 
     for label, paths in by_class.items():
+        
         paths = list(paths)
         rng.shuffle(paths) # rng from above used here
 
@@ -117,7 +121,9 @@ def build_splits(
             n_val = max(1, min(n - n_train - 1, n_val)) if n >= 3 else 0
 
         train_split.extend((p, label) for p in paths[:n_train])
+        
         val_split.extend((p, label) for p in paths[n_train:n_train + n_val])
+        
         test_split.extend((p, label) for p in paths[n_train + n_val:])
 
     if not val_split:
@@ -134,10 +140,12 @@ def _coerce_samples( # ensures samples are usable without any issues
     seed: int = 42, 
 ):
     if isinstance(data, str):
+        
         splits = build_splits(data, seed=seed)
         return splits[split], splits["label_map"]
 
     samples: List[Tuple[str, int]] = []
+    
     for item in data:
         if isinstance(item, dict):
             path = item.get("path") or item.get("image_path")

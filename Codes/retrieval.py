@@ -68,10 +68,13 @@ def plot_tsne(
     for label in np.unique(labels):
         mask = labels == label
         plt.scatter(reduced[mask, 0], reduced[mask, 1], s=12, label=str(label))
+        
+        
     plt.legend(markerscale=1.5, fontsize=8, ncol=2)
     plt.title(title)
     plt.tight_layout()
     plt.savefig(save_path, dpi=200)
+    
     plt.close()
 
 
