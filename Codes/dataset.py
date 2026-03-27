@@ -176,7 +176,7 @@ class LabeledImageDataset(BaseDataset):
 
 
 class ContrastiveDataset(Dataset):
-    # will return 1 for similar classes and 0 for non-sim ilar or different
+    # will return 1 for similar classes and 0 for non sim ilar or different images
     def __init__(
         self,
         data: Union[str, Sequence[Tuple[str, int]], Sequence[Dict[str, Any]]],
@@ -305,7 +305,7 @@ class TripletDataset(Dataset):
 
 
 class BatchBalancer(Sampler):
-    
+    # mainly used to ensure no single class dominates in most cases
     def __init__(
         self,
         labels: Sequence[int],
