@@ -1,5 +1,3 @@
-# inference file
-
 
 import os
 from typing import List
