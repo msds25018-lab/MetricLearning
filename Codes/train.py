@@ -218,17 +218,26 @@ def run_experiment( #the main function of the file, hard coded features which en
     start_epoch = 1
     best_metric = -1.0
     if resume_checkpoint:
+        
         ckpt = torch.load(resume_checkpoint, map_location=device_t)
+        
         model_state = ckpt.get("model_state_dict") or ckpt.get("model_state")
+        
         if model_state is None:
             raise KeyError("Resume checkpoint is missing model weights")
+        
         model.load_state_dict(model_state)
+        
+        
         if "optimizer_state_dict" in ckpt or "optimizer_state" in ckpt:
             optimizer.load_state_dict(ckpt.get("optimizer_state_dict") or ckpt.get("optimizer_state"))
         if "scheduler_state_dict" in ckpt or "scheduler_state" in ckpt:
             scheduler.load_state_dict(ckpt.get("scheduler_state_dict") or ckpt.get("scheduler_state"))
+            
+            
         start_epoch = int(ckpt.get("epoch", 0)) + 1
         best_metric = float(ckpt.get("best_metric", -1.0))
+        
         early_stopper.best = best_metric
 
     history = {"loss": [], "val_r1": [], "val_r5": [], "val_r10": []}
@@ -244,30 +253,42 @@ def run_experiment( #the main function of the file, hard coded features which en
         for batch in pbar:
             optimizer.zero_grad(set_to_none=True)
 
-            with autocast(enabled=(device_t.type == "cuda")):
+            with autocast(enabled=(device_t.type == "cuda")): 
+                #autocast is deprecated, but it works till now and with thelack of knowledge of any other alternative, autocast is used for now
+                
                 if mode == "contrastive":
                     img1, img2, target = batch
                     img1 = img1.to(device_t, non_blocking=True)
                     img2 = img2.to(device_t, non_blocking=True)
                     target = target.to(device_t, non_blocking=True)
+                    
                     e1 = model(img1)
                     e2 = model(img2)
+                    
                     loss = loss_fn(e1, e2, target)
+                    
                 elif mode == "triplet_random":
+                    
                     anc, pos, neg = batch
                     anc = anc.to(device_t, non_blocking=True)
                     pos = pos.to(device_t, non_blocking=True)
                     neg = neg.to(device_t, non_blocking=True)
+                    
                     a = model(anc)
                     p = model(pos)
                     n = model(neg)
+                    
+                    
                     loss = loss_fn(a, p, n)
+                    
                 else:
                     imgs, labels = batch
+                    
                     imgs = imgs.to(device_t, non_blocking=True)
                     labels = labels.to(device_t, non_blocking=True)
                     emb = model(imgs)
-                    loss = batch_hard_mining(emb, labels, margin=config.margin_triplet)
+                    
+                    loss = batch_hard_mining(emb, labels, margin=config.margin_triplet) #called from loss.py
 
             scaler.scale(loss).backward()
             scaler.step(optimizer)
@@ -277,12 +298,14 @@ def run_experiment( #the main function of the file, hard coded features which en
             num_steps += 1
             pbar.set_postfix(loss=f"{loss.item():.4f}")
 
-        scheduler.step()
+        scheduler.step() # scheduler exists
+        
         avg_loss = total_loss / max(1, num_steps)
         history["loss"].append(avg_loss)
 
         val_emb, val_labels, _ = _compute_eval_embeddings(model, val_loader, device_t)
-        recalls = recall_at_k(val_emb, val_labels, ks=(1, 5, 10))
+        recalls = recall_at_k(val_emb, val_labels, ks=(1, 5, 10)) # k for recalls
+        
         history["val_r1"].append(recalls[1])
         history["val_r5"].append(recalls[5])
         history["val_r10"].append(recalls[10])
@@ -376,7 +399,9 @@ def run_experiment( #the main function of the file, hard coded features which en
     )
 
     del model
-    torch.cuda.empty_cache()
+    
+    torch.cuda.empty_cache() # fix for pc crashing
+    
     gc.collect()
 
     return {

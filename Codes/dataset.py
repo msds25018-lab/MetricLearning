@@ -147,13 +147,18 @@ def _coerce_samples( # ensures samples are usable without any issues
     samples: List[Tuple[str, int]] = []
     
     for item in data:
+        
         if isinstance(item, dict):
             path = item.get("path") or item.get("image_path")
             label = item.get("label")
+            
         else:
             path, label = item
+            
         if path is None or label is None:
+            
             raise ValueError("Each sample must contain a valid path and label") # unneeded but somehow fixed error of duplicate samples
+        
         samples.append((str(path), int(label)))
 
     return samples, {}

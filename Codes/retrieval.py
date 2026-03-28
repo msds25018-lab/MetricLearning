@@ -13,6 +13,7 @@ from utils import pairwise_distance, save_json
 
 
 def recall_at_k(
+    
     embeddings: np.ndarray | torch.Tensor,
     labels: np.ndarray | torch.Tensor,
     ks: Sequence[int] = (1, 5, 10), # recal at k, where k = 1, 5 and 10, iteratively go through k
@@ -21,13 +22,16 @@ def recall_at_k(
     
     if not torch.is_tensor(embeddings):
         embeddings = torch.tensor(embeddings, dtype=torch.float32)
+        
     if not torch.is_tensor(labels):
         labels = torch.tensor(labels)
 
     embeddings = embeddings.float()
+    
     labels = labels.view(-1)
 
     dist = pairwise_distance(embeddings, squared=False)
+    
     n = embeddings.size(0)
 
     results: Dict[int, float] = {}
@@ -71,6 +75,7 @@ def plot_tsne(
         
         
     plt.legend(markerscale=1.5, fontsize=8, ncol=2)
+    
     plt.title(title)
     plt.tight_layout()
     plt.savefig(save_path, dpi=200)

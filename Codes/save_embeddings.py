@@ -12,6 +12,7 @@ from utils import get_device
 
 
 def load_model(checkpoint_path: str, device: torch.device, embedding_dim: int = 128):
+    
     model = EmbeddingNet(embedding_dim=embedding_dim)
     checkpoint = torch.load(checkpoint_path, map_location=device)
 
@@ -25,8 +26,10 @@ def load_model(checkpoint_path: str, device: torch.device, embedding_dim: int = 
     return model, checkpoint
 
 
-@torch.no_grad()
+@torch.no_grad() # HELPS WITH MEMORY USAGE
+
 def compute_embeddings(model, loader, device: torch.device):
+    
     all_embeddings = []
     all_labels = []
     all_paths = []
@@ -39,14 +42,18 @@ def compute_embeddings(model, loader, device: torch.device):
             images, labels, paths = batch
 
         images = images.to(device, non_blocking=True)
+        
         emb = model(images).detach().cpu()
+        
         all_embeddings.append(emb)
         all_labels.append(labels.cpu())
+        
         if paths is not None:
             all_paths.extend(list(paths))
 
     embeddings = torch.cat(all_embeddings, dim=0).numpy()
     labels = torch.cat(all_labels, dim=0).numpy()
+    
     return embeddings, labels, all_paths
 
 
@@ -61,6 +68,7 @@ def save_split_embeddings(
     num_workers: int = 4,
 ):
     os.makedirs(save_dir, exist_ok=True)
+    
     device = get_device()
     model, checkpoint = load_model(checkpoint_path, device=device, embedding_dim=embedding_dim)
 
@@ -71,6 +79,7 @@ def save_split_embeddings(
 
     emb_path = os.path.join(save_dir, f"{split}_embeddings.npy")
     label_path = os.path.join(save_dir, f"{split}_labels.npy")
+    
     np.save(emb_path, embeddings)
     np.save(label_path, labels)
 

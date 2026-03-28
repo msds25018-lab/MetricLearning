@@ -25,12 +25,17 @@ def get_device(device: Optional[str] = None) -> torch.device: # ensure gpu is be
 
 
 def to_device(batch: Any, device: torch.device): # utilizes gpu for the tensors
+    
     if torch.is_tensor(batch):
         return batch.to(device, non_blocking=True)
+    
     if isinstance(batch, (list, tuple)):
         return type(batch)(to_device(x, device) for x in batch)
+    
     if isinstance(batch, dict):
         return {k: to_device(v, device) for k, v in batch.items()}
+    
+    
     return batch
 
 
@@ -46,21 +51,26 @@ def load_checkpoint( # a hard coded  checkpouit loader with checks to ensure to 
     scheduler: Optional[Any] = None,
     map_location: Optional[str | torch.device] = None,
 ) -> Dict[str, Any]:
+    
     checkpoint = torch.load(path, map_location=map_location)
 
     model_state = checkpoint.get("model_state_dict") or checkpoint.get("model_state")
+    
     if model_state is None:
         raise KeyError("Checkpoint missing model_state_dict/model_state")
+    
     model.load_state_dict(model_state)
 
     if optimizer is not None: # optimizer checks to ensure run
         opt_state = checkpoint.get("optimizer_state_dict") or checkpoint.get("optimizer_state")
-        if opt_state is not None:
+        
+        if opt_state is not None: #nested if
             optimizer.load_state_dict(opt_state)
 
     if scheduler is not None: # no shceduler workarounds
         sch_state = checkpoint.get("scheduler_state_dict") or checkpoint.get("scheduler_state")
-        if sch_state is not None:
+        
+        if sch_state is not None: #njested if
             scheduler.load_state_dict(sch_state)
 
     return checkpoint
@@ -69,6 +79,7 @@ def load_checkpoint( # a hard coded  checkpouit loader with checks to ensure to 
 class EarlyStopping: # since pytorch doesnt have early stopping built in we use a helper function
 
     def __init__(self, patience: int = 2, mode: str = "max", delta: float = 0.0):
+        
         self.patience = int(patience)
         self.mode = mode
         self.delta = float(delta)
@@ -79,13 +90,18 @@ class EarlyStopping: # since pytorch doesnt have early stopping built in we use 
             raise ValueError("mode must be 'max' or 'min'")
 
     def is_improved(self, metric: float) -> bool:
+        
         if self.best is None:
             return True
+        
         if self.mode == "max":
             return metric > self.best + self.delta
-        return metric < self.best - self.delta
+        
+        
+        return metric < self.best - self.delta #is_improved function end
 
     def step(self, metric: float) -> bool:
+        
         if self.is_improved(metric):
             self.best = metric # metric here used will be validation loss, or loss in general
             self.counter = 0
