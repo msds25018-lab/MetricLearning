@@ -27,8 +27,8 @@ def select_model_checkpoint():
 
     mapping = { #  maps input to the experiemnt name
         "1": "runs/exp_contrastive/weights/best.pth",
-        "2": "runs/exp_triplet/weights/best.pth",
-        "3": "runs/exp_hard_negative/weights/best.pth",
+        "2": "runs/exp_triplet_random/weights/best.pth",
+        "3": "runs/exp_triplet_hard/weights/best.pth",
     }
 
     if choice not in mapping: # simple input check
